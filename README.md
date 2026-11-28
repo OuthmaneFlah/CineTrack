@@ -19,3 +19,18 @@ CineTrack/
 ├── front/         # React frontend (components, views, API calls, styling)
 ├── .gitignore
 └── README.md
+
+To run the project locally
+Terminal 1 — Backend
+PowerShell
+cd back
+copy .env.example .env
+composer install
+php artisan key:generate
+php artisan migrate
+php artisan serve
+Terminal 2 — Frontend
+PowerShell
+cd front
+npm install
+npm start
