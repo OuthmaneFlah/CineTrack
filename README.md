@@ -19,12 +19,13 @@ CineTrack/
 ├── front/         # React frontend (components, views, API calls, styling)
 ├── .gitignore
 └── README.md
-Tech Stack
-Backend: PHP, Laravel, Eloquent ORM, SQLite / relational database migrations
 
-Frontend: JavaScript, React, HTML5, CSS3
 
-External API: OMDb API (proxied via Laravel)
+## Tech Stack
+
+- **Backend:** PHP, Laravel, Eloquent ORM, MySQL
+- **Frontend:** JavaScript, React, HTML5, CSS3
+- **API:** OMDb API
 
 Run Locally
 Backend
