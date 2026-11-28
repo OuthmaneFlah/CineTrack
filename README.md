@@ -45,11 +45,3 @@ cd front
 npm install
 npm start
 ~~~
-
-## Security & Notes
-
-- `.env`, `vendor/`, `node_modules/`, and local database files are excluded via `.gitignore`.
-- Planned improvements: move frontend API URLs to environment variables, expand error handling, and add rate limiting and token expiration.
-"@
-
-[System.IO.File]::WriteAllText("$PWD\README.md", $content, [System.Text.Encoding]::UTF8)
