@@ -20,7 +20,7 @@ CineTrack/
 ├── .gitignore
 └── README.md
 
-To run the project locally
+## To run the project locally
 Terminal 1 — Backend
 PowerShell
 cd back
