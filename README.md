@@ -71,7 +71,7 @@ SQL command:
     DB_PORT=3306
     DB_DATABASE=movies
     DB_USERNAME=root
-    DB_PASSWORD=your_mysql_password_if_any
+    DB_PASSWORD=
 
     OMDB_API_KEY=your_omdb_api_key_here
     FRONTEND_URL=http://localhost:3000
