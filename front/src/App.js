@@ -152,7 +152,7 @@ export default function App() {
       <NavBar>
         <Search query={query} setQuery={setQuery} />
         <div className="nav-right">
-          <NumResults movies={movies} />
+          <NumResults movies={movies} query={query} isLoading={isLoading} />
           <AuthControls
             user={auth.user}
             onOpenAuth={(mode) => setAuthModalMode(mode)}
@@ -285,7 +285,9 @@ function Search({ query, setQuery }) {
   );
 }
 
-function NumResults({ movies }) {
+function NumResults({ movies, query, isLoading }) {
+  if (isLoading || query.trim().length === 0) return null;
+
   return (
     <p className="num-results">
       Found <strong>{movies.length}</strong> results
