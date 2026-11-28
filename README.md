@@ -1,4 +1,4 @@
-@'
+Markdown
 # CineTrack
 
 A full-stack movie discovery, rating, and personal watchlist web application built with a **Laravel** REST API backend and a **React** frontend, proxying movie data through the OMDb API.
@@ -19,5 +19,24 @@ CineTrack/
 ├── front/         # React frontend (components, views, API calls, styling)
 ├── .gitignore
 └── README.md
+Tech Stack
+Backend: PHP, Laravel, Eloquent ORM, SQLite / relational database migrations
 
-#dd
+Frontend: JavaScript, React, HTML5, CSS3
+
+External API: OMDb API (proxied via Laravel)
+
+Run Locally
+Backend
+Bash
+cd back
+copy .env.example .env
+composer install
+php artisan key:generate
+php artisan migrate
+php artisan serve
+Frontend
+Bash
+cd front
+npm install
+npm start
