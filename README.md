@@ -64,9 +64,6 @@ SQL command:
     # DB_USERNAME=root
     # DB_PASSWORD=
 
-    OMDB_API_KEY=your_omdb_api_key_here
-    FRONTEND_URL=http://localhost:3000
-
 **After (Configured for MySQL + OMDb Key):**
 
     DB_CONNECTION=mysql
