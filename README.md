@@ -1,25 +1,23 @@
-Markdown
+$content = @"
 # CineTrack
 
-A full-stack movie discovery, rating, and personal watchlist web application built with a **Laravel** REST API backend and a **React** frontend, proxying movie data through the OMDb API.
+Full-stack movie discovery, rating, and personal watchlist app built with a **Laravel** REST API backend and a **React** frontend, proxying data through the OMDb API.
 
-## Overview & Key Features
+## Features
 
-CineTrack separates the frontend and backend into two clean directories so client state, API communication, and server-side logic remain decoupled and maintainable:
-
-- **Movie Search & Details:** Search movies by title and view detailed metadata through backend proxy endpoints (`/api/movies/search`, `/api/movies/details`) connected to the OMDb API.
-- **User Authentication:** Register, log in, log out, and protect private routes using token-based authentication and middleware (`TokenAuthMiddleware`).
-- **Personal Watchlist & Ratings:** Authenticated users can save movies to their personal watchlist, manage ratings/favorites, and remove items from their list.
+- Search movies and view details through Laravel endpoints (`/api/movies/search`, `/api/movies/details`) backed by OMDb.
+- Token-based authentication (`register`, `login`, `logout`) protected with `TokenAuthMiddleware`.
+- Personal watchlist and rating management per authenticated user.
 
 ## Project Structure
 
-```text
+~~~text
 CineTrack/
-├── back/          # Laravel backend (routes, controllers, middleware, migrations, models)
-├── front/         # React frontend (components, views, API calls, styling)
+├── back/          # Laravel backend
+├── front/         # React frontend
 ├── .gitignore
 └── README.md
-
+~~~
 
 ## Tech Stack
 
@@ -27,17 +25,31 @@ CineTrack/
 - **Frontend:** JavaScript, React, HTML5, CSS3
 - **API:** OMDb API
 
-Run Locally
-Backend
-Bash
+## Run Locally
+
+### Backend
+
+~~~bash
 cd back
 copy .env.example .env
 composer install
 php artisan key:generate
 php artisan migrate
 php artisan serve
-Frontend
-Bash
+~~~
+
+### Frontend
+
+~~~bash
 cd front
 npm install
 npm start
+~~~
+
+## Security & Notes
+
+- `.env`, `vendor/`, `node_modules/`, and local database files are excluded via `.gitignore`.
+- Planned improvements: move frontend API URLs to environment variables, expand error handling, and add rate limiting and token expiration.
+"@
+
+[System.IO.File]::WriteAllText("$PWD\README.md", $content, [System.Text.Encoding]::UTF8)
