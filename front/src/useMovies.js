@@ -10,6 +10,19 @@ export function useMovies(query) {
   useEffect(
     function () {
       const controller = new AbortController();
+      const trimmedQuery = query.trim();
+
+      if (trimmedQuery.length === 0) {
+        setMovies([]);
+        setError("");
+        return;
+      }
+
+      if (trimmedQuery.length < 3) {
+        setMovies([]);
+        setError("Write at least 3 letters");
+        return;
+      }
 
       async function fetchMovies() {
         try {
@@ -17,7 +30,7 @@ export function useMovies(query) {
           setError("");
 
           const res = await fetch(
-            `${API_URL}/movies/search?q=${encodeURIComponent(query)}`,
+            `${API_URL}/movies/search?q=${encodeURIComponent(trimmedQuery)}`,
             {
               signal: controller.signal,
               headers: { Accept: "application/json" },
@@ -39,12 +52,6 @@ export function useMovies(query) {
         } finally {
           setIsLoading(false);
         }
-      }
-
-      if (query.trim().length < 3) {
-        setMovies([]);
-        setError("");
-        return;
       }
 
       fetchMovies();
