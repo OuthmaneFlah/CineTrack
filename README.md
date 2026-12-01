@@ -95,7 +95,7 @@ DB_PASSWORD=
 OMDB_API_KEY=b7ef3988
 
 # Option 2: Use your own API key
-# OMDB_API_KEY=your_omdb_api_key_here
+OMDB_API_KEY=your_omdb_api_key_here
 
 FRONTEND_URL=http://localhost:3000
 ```
