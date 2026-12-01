@@ -1,4 +1,3 @@
-
 # CineTrack
 
 Full-stack movie discovery, rating, and personal watchlist app built with a **Laravel** REST API backend and a **React** frontend, proxying data through the OMDb API.
@@ -11,11 +10,13 @@ Full-stack movie discovery, rating, and personal watchlist app built with a **La
 
 ## Project Structure
 
-    CineTrack/
-    ├── back/          # Laravel backend
-    ├── front/         # React frontend
-    ├── .gitignore
-    └── README.md
+```text
+CineTrack/
+├── back/          # Laravel backend
+├── front/         # React frontend
+├── .gitignore
+└── README.md
+```
 
 ## Tech Stack
 
@@ -25,12 +26,14 @@ Full-stack movie discovery, rating, and personal watchlist app built with a **La
 
 ## Run Locally
 
-### 1. Get a Free OMDb API Key
+### 1. OMDb API Key
 
-`.env` is excluded for security, so you need your own key:
+The project uses an OMDb API key to search for movies and retrieve their details.
 
-1. Request a free key at [omdbapi.com/apikey.aspx](https://www.omdbapi.com/apikey.aspx) (1,000 daily requests).
-2. Activate it via the confirmation email sent by OMDb.
+You have two options:
+
+- **Use my API key:** `b7ef3988`
+- **Get your own free API key:** Request one at [omdbapi.com/apikey.aspx](https://www.omdbapi.com/apikey.aspx) (1,000 daily requests) and activate it through the confirmation email.
 
 ### Prerequisites
 
@@ -44,10 +47,12 @@ Full-stack movie discovery, rating, and personal watchlist app built with a **La
 
 Navigate to the backend directory and install dependencies:
 
-    cd back
-    composer install
-    cp .env.example .env
-    php artisan key:generate
+```bash
+cd back
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
 ### 3. MySQL Database Configuration
 
@@ -58,35 +63,47 @@ Before running the Laravel migrations, you must create a MySQL database.
 
 SQL command:
 
-    CREATE DATABASE movies;
+```sql
+CREATE DATABASE movies;
+```
 
 3. Open the `back/.env` file.
 4. Replace the default SQLite configuration with the following MySQL configuration:
 
 **Before (Default SQLite in `.env.example`):**
 
-    DB_CONNECTION=sqlite
-    # DB_HOST=127.0.0.1
-    # DB_PORT=3306
-    # DB_DATABASE=laravel
-    # DB_USERNAME=root
-    # DB_PASSWORD=
+```env
+DB_CONNECTION=sqlite
+# DB_HOST=127.0.0.1
+# DB_PORT=3306
+# DB_DATABASE=laravel
+# DB_USERNAME=root
+# DB_PASSWORD=
+```
 
 **After (Configured for MySQL + OMDb Key):**
 
-    DB_CONNECTION=mysql
-    DB_HOST=127.0.0.1
-    DB_PORT=3306
-    DB_DATABASE=movies
-    DB_USERNAME=root
-    DB_PASSWORD=
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=movies
+DB_USERNAME=root
+DB_PASSWORD=
 
-    OMDB_API_KEY=your_omdb_api_key_here
-    FRONTEND_URL=http://localhost:3000
+# Option 1: Use my API key
+OMDB_API_KEY=b7ef3988
+
+# Option 2: Use your own API key
+# OMDB_API_KEY=your_omdb_api_key_here
+
+FRONTEND_URL=http://localhost:3000
+```
 
 **Important:**
-- Replace `your_omdb_api_key_here` with your actual OMDb API key.
-- Replace `your_mysql_password_if_any` with your MySQL password. If you don't have one, leave it empty (`DB_PASSWORD=`).
+
+- Choose one OMDb API key option. If using your own key, replace the provided key with it.
+- If you have a MySQL password, enter it in `DB_PASSWORD`. Otherwise, leave it empty (`DB_PASSWORD=`).
 - Make sure MySQL is running before starting the Laravel backend.
 - Save the `.env` file after making these changes.
 
@@ -94,24 +111,34 @@ SQL command:
 
 Run the migrations to create the required tables in your MySQL database:
 
-    php artisan migrate
+```bash
+php artisan migrate
+```
 
 Start the Laravel development server:
 
-    php artisan serve
+```bash
+php artisan serve
+```
 
 The backend will be available at:
 
-    http://127.0.0.1:8000
+```text
+http://127.0.0.1:8000
+```
 
 ### 5. Frontend Setup
 
 Open a new terminal and navigate to the frontend directory:
 
-    cd front
-    npm install
-    npm start
+```bash
+cd front
+npm install
+npm start
+```
 
 The React frontend will be available at:
 
-    http://localhost:3000
+```text
+http://localhost:3000
+```
