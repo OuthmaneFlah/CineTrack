@@ -33,11 +33,12 @@ Full-stack movie discovery, rating, and personal watchlist app built with a **La
 2. Activate it via the confirmation email sent by OMDb.
 
 ### Prerequisites
-PHP 8.2+
-Composer
-MySQL (running)
-Node.js and npm
-Git
+
+- PHP 8.2+
+- Composer
+- MySQL (running)
+- Node.js and npm
+- Git
 
 ### 2. Backend Setup
 
